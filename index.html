@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syntrax Technologies</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family: 'Inter', sans-serif;
+    background:#0f1117;
+    color:white;
+}
+
+/* Header */
+header{
+    text-align:center;
+    padding:90px 20px;
+    background:linear-gradient(120deg,#1a1f2e,#0f1117);
+}
+
+header h1{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+header p{
+    opacity:.7;
+    font-size:1.1rem;
+}
+
+/* Layout */
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#161b22;
+    padding:30px;
+    border-radius:16px;
+    transition:.25s;
+    border:1px solid rgba(255,255,255,.05);
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    border:1px solid #3b82f6;
+}
+
+.logo{
+    width:60px;
+    height:60px;
+    object-fit:contain;
+    margin-bottom:15px;
+}
+
+.repo-title{
+    font-size:1.4rem;
+    font-weight:600;
+}
+
+.repo-desc{
+    opacity:.7;
+    margin:12px 0;
+    min-height:40px;
+}
+
+.repo-link{
+    text-decoration:none;
+    color:#58a6ff;
+    font-weight:500;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:30px;
+    opacity:.5;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Syntrax Technologies</h1>
+<p>Simple, Personal, Yours.</p>
+</header>
+
+<section class="container">
+<h2>Software</h2>
+<div id="repos" class="grid"></div>
+</section>
+
+<footer>
+Syntrax Technologies © 2026
+</footer>
+
+<script>
+
+const featuredRepos = {
+  "Syntrax-Nova": {
+      logo: "assets/logos/nova.png",
+      displayName: "Syntrax Nova (Office Suite)"
+  },
+
+  "Syntrax-Developer-Hub": {
+      logo: "assets/logos/devhub.png",
+      displayName: "Syntrax Developer Hub"
+  },
+
+  "Syntrax-Start-Shell": {
+      logo: "assets/logos/startshell.png",
+      displayName: "Syntrax Start Shell"
+  }
+  
+};
+
+async function loadRepos(){
+
+    const response = await fetch(
+        "https://api.github.com/users/SyntraxTechnologies/repos"
+    );
+
+    const repos = await response.json();
+    const container = document.getElementById("repos");
+
+    repos
+        .filter(repo => featuredRepos[repo.name])
+        .forEach(repo => {
+
+            const data = featuredRepos[repo.name];
+
+            const card = document.createElement("div");
+            card.className="card";
+
+            card.innerHTML = `
+                <img src="${data.logo}" class="logo">
+
+                <div class="repo-title">
+                    ${data.displayName}
+                </div>
+
+                <div class="repo-desc">
+                    ${repo.description || "No description provided."}
+                </div>
+
+                <a class="repo-link" href="${repo.html_url}" target="_blank">
+                    View Project →
+                </a>
+            `;
+
+            container.appendChild(card);
+        });
+}
+
+loadRepos();
+
+</script>
+
+</body>
+</html>
